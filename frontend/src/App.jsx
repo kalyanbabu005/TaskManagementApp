@@ -1,0 +1,3 @@
+import React from 'react'; import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'; import Navbar from './components/Navbar'; import Dashboard from './pages/Dashboard'; import CreateTask from './pages/CreateTask'; import EditTask from './pages/EditTask'; import ViewTask from './pages/ViewTask';
+const App = () => { return (<Router><Navbar /><Routes><Route path="/" element={<Dashboard />} /><Route path="/create" element={<CreateTask />} /><Route path="/edit/:id" element={<EditTask />} /><Route path="/view/:id" element={<ViewTask />} /></Routes></Router>);};
+export default App;

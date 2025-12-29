@@ -1,0 +1,7 @@
+import React, { useEffect, useState } from 'react'; import { useParams, useNavigate } from 'react-router-dom'; import { getTaskById, updateTask } from '../services/taskService';
+const EditTask = () => { const { id } = useParams(); const navigate = useNavigate(); const [task, setTask] = useState({ title: '', description: '', status: 'Pending' });
+useEffect(() => { fetchTask(); }, []);
+const fetchTask = async () => { const data = await getTaskById(id); setTask(data); };
+const handleSubmit = async (e) => { e.preventDefault(); await updateTask(id, task); navigate('/'); };
+return (<div className="container mt-3"><h2>Edit Task</h2><form onSubmit={handleSubmit}><div className="mb-3"><label className="form-label">Title</label><input className="form-control" value={task.title} onChange={e => setTask({ ...task, title: e.target.value })} required /></div><div className="mb-3"><label className="form-label">Description</label><textarea className="form-control" value={task.description} onChange={e => setTask({ ...task, description: e.target.value })} /></div><div className="mb-3"><label className="form-label">Status</label><select className="form-select" value={task.status} onChange={e => setTask({ ...task, status: e.target.value })}><option>Pending</option><option>In Progress</option><option>Completed</option></select></div><button type="submit" className="btn btn-primary">Update</button></form></div>);};
+export default EditTask;
